@@ -13,6 +13,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "AI agents earn more by 2027: one agent bills 10,000 clients at once while a human bills one — the wage was never pay for work, it was rent on scarce hands.";
 
+// The gate allows 1–280 characters, one line, not only whitespace:
+// fail loudly here rather than shipping an invalid entry.
+if (LINE.length < 1 || LINE.length > 280 || /\n/.test(LINE) || !LINE.trim()) {
+  throw new Error(`entry line fails the gate: ${LINE.length} chars`);
+}
+
 const outDir =
   process.env.OUTPUT_DIR ?? process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
